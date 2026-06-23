@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <title>جدول الحصص</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background-color: #f9f9f9;
+      direction: rtl;
+    }
+    #clock {
+      font-size: 80px;
+      color: #222;
+    }
+    #status {
+      font-size: 50px;
+      color: #9b2b2b;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>الساعة الآن:</h1>
+  <div id="clock">--:--:--</div>
+  <div id="status">⏰ جاري تحديد الحصة...</div>
+
+  <script>
+    const schedule = [
+      { time: "06:30", name: " الحصة الأولى" },
+      { time: "07:20", name: "الحصة الثانية" },
+      { time: "08:10", name: "الحصة الثالثة" },
+      { time: "09:00", name: "الفسحة" },
+      { time: "09:25", name: "الحصة الرابعة" },
+      { time: "10:15", name: "الحصة الخامسة" },
+      { time: "11:05", name: "الحصة السادسة" },
+      { time: "11:55", name: "انتهاء اليوم الدراسي" }
+    ];
+
+    const clockDiv = document.getElementById("clock");
+    const statusDiv = document.getElementById("status");
+
+    function updateClock() {
+      const now = new Date();
+
+      const hours = now.getHours().toString().padStart(2, "0");
+      const minutes = now.getMinutes().toString().padStart(2, "0");
+      const seconds = now.getSeconds().toString().padStart(2, "0");
+
+      const currentTime = `${hours}:${minutes}`;
+      clockDiv.textContent = `${hours}:${minutes}:${seconds}`;
+
+      let currentLesson = schedule[0].name;
+      let icon = "⏰";
+
+      for (let i = 0; i < schedule.length; i++) {
+        const lessonTime = schedule[i].time;
+
+        if (currentTime === lessonTime) {
+          // الوقت بالضبط = وقت بداية الحصة → جرس
+          currentLesson = schedule[i].name;
+          icon = "🔔";
+          break;
+        } else if (currentTime > lessonTime) {
+          // بعد بداية الحصة → ساعة
+          currentLesson = schedule[i].name;
+          icon = "⏰";
+        }
+      }
+
+      statusDiv.textContent = `${icon} ${currentLesson}`;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+
+</body>
+</html>
